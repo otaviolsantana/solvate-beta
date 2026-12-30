@@ -1,0 +1,2529 @@
+# Protonation database -- block format version 1
+# Generated from original CCD CIF and the input pKa table.
+# CCD_Charge: atomic formal charge copied from the CCD, never a partial charge.
+# State charges, bond orders and H counts: chemical model definitions.
+# pH <= pKa selects PROTONATED; pH > pKa selects DEPROTONATED.
+# At equality, 50% of each form is predicted; protonated is selected by convention.
+# Protonated fraction = 1 / (1 + 10**(pH - pKa)).
+# Attached_H is the TOTAL expected bonded H, not the number to add.
+# H counts include all heavy neighbors in the original CCD, even outside the block.
+# Unmodified selected atoms retain their CCD reference charge and H count.
+# Bonds shown here are internal heavy-atom bonds of the selected group.
+# Full residue connectivity still comes from the compact CCD database.
+# Metal coordination, external bonds and incomplete groups require runtime rules.
+# Histidine uses NE2-H in the neutral template; tautomer choice is a separate rule.
+# Atom1/Atom2 equivalent-site permutations must also permute charges and H counts.
+# PHOS models only the phosphate -1/-2 equilibrium, not the neutral acid state.
+# CSO pKa 6.10 is extrapolated from a specific AhpC site.
+# Terminal states are modeled with free-component CCD connectivity; peptide
+# links, terminal position and fragment status must be checked by the preparer.
+# Unknown CCD charge is '?'; it is never silently replaced with zero.
+# This format requires a new pdbprepare reader; v0.6 only reads the old row table.
+#
+# THURLKILL_2006: Thurlkill et al. Protein Sci. 15:1214-1218 (2006). DOI 10.1110/ps.051840806
+# FITCH_2015: Fitch et al. Protein Sci. 24:752-761 (2015). DOI 10.1002/pro.2647
+# HUBER_CRIDDLE_1967: Huber and Criddle (1967). DOI 10.1016/0003-9861(67)90136-1
+# POOLE_ELLIS_2002: Poole and Ellis. Methods Enzymol. 348:122-136 (2002). DOI 10.1016/S0076-6879(02)48632-6
+# BIENKIEWICZ_LUMB_1999: Bienkiewicz and Lumb. J Biomol NMR 15:203-206 (1999). DOI 10.1023/A:1008375029746
+
+GROUP ASP
+  Component  ASP
+  Selector   ASP
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  CG    CG     C        0
+  OD1   OD1    O        0
+  OD2   OD2    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  CG    0       0
+  OD1   0       0
+  OD2   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  CG     OD1    DOUB
+  CG     OD2    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  CG    0       0
+  OD1   0       0
+  OD2   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  CG     OD1    DOUB
+  CG     OD2    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP GLU
+  Component  GLU
+  Selector   GLU
+  Family     CARBOX
+  pKa        4.25
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  CD    CD     C        0
+  OE1   OE1    O        0
+  OE2   OE2    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  CD    0       0
+  OE1   0       0
+  OE2   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  CD     OE1    DOUB
+  CD     OE2    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  CD    0       0
+  OE1   0       0
+  OE2   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  CD     OE1    DOUB
+  CD     OE2    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP HIS
+  Component  HIS
+  Selector   HIS
+  Family     HIS
+  pKa        6.54
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  ND1   ND1    N        +1
+  NE2   NE2    N        0
+  CG    CG     C        0
+  CE1   CE1    C        0
+  CD2   CD2    C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  ND1   0       1
+  NE2   +1      1
+  CG    0       0
+  CE1   0       1
+  CD2   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  ND1    CG     SING
+  ND1    CE1    SING
+  NE2    CE1    DOUB
+  NE2    CD2    SING
+  CG     CD2    DOUB
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  ND1   0       0
+  NE2   0       1
+  CG    0       0
+  CE1   0       1
+  CD2   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  ND1    CG     SING
+  ND1    CE1    DOUB
+  NE2    CE1    SING
+  NE2    CD2    SING
+  CG     CD2    DOUB
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP ARG
+  Component  ARG
+  Selector   ARG
+  Family     GUAN
+  pKa        13.80
+  Reference  FITCH_2015
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  CZ    CZ     C        0
+  NH1   NH1    N        0
+  NH2   NH2    N        +1
+  NE    NE     N        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  CZ    0       0
+  NH1   +1      2
+  NH2   0       2
+  NE    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  CZ     NH1    DOUB
+  CZ     NH2    SING
+  CZ     NE     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  CZ    0       0
+  NH1   0       1
+  NH2   0       2
+  NE    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  CZ     NH1    DOUB
+  CZ     NH2    SING
+  CZ     NE     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CYS
+  Component  CYS
+  Selector   CYS
+  Family     SINGLE
+  pKa        8.55
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  SG    SG     S        0
+  CB    CB     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  SG    0       1
+  CB    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  SG     CB     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  SG    -1      0
+  CB    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  SG     CB     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP TYR
+  Component  TYR
+  Selector   TYR
+  Family     SINGLE
+  pKa        9.84
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  OH    OH     O        0
+  CZ    CZ     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  OH    0       1
+  CZ    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  OH     CZ     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  OH    -1      0
+  CZ    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  OH     CZ     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP LYS
+  Component  LYS
+  Selector   LYS
+  Family     SINGLE
+  pKa        10.40
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  NZ    NZ     N        +1
+  CE    CE     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  NZ    +1      3
+  CE    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  NZ     CE     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  NZ    0       2
+  CE    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  NZ     CE     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP SEC
+  Component  SEC
+  Selector   SEC
+  Family     SINGLE
+  pKa        5.24
+  Reference  HUBER_CRIDDLE_1967
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  SE    SE     SE       0
+  CB    CB     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  SE    0       1
+  CB    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  SE     CB     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  SE    -1      0
+  CB    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  SE     CB     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CSO
+  Component  CSO
+  Selector   CSO
+  Family     SINGLE
+  pKa        6.10
+  Reference  POOLE_ELLIS_2002
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  OD    OD     O        0
+  SG    SG     S        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  OD    0       1
+  SG    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  OD     SG     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  OD    -1      0
+  SG    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  OD     SG     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP SEP
+  Component  SEP
+  Selector   SEP
+  Family     PHOS
+  pKa        5.96
+  Reference  BIENKIEWICZ_LUMB_1999
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  P     P      P        0
+  O1P   O1P    O        0
+  O2P   O2P    O        0
+  O3P   O3P    O        0
+  OG    OG     O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  P     0       0
+  O1P   0       0
+  O2P   0       1
+  O3P   -1      0
+  OG    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  P      O1P    DOUB
+  P      O2P    SING
+  P      O3P    SING
+  P      OG     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  P     0       0
+  O1P   0       0
+  O2P   -1      0
+  O3P   -1      0
+  OG    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  P      O1P    DOUB
+  P      O2P    SING
+  P      O3P    SING
+  P      OG     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP TPO
+  Component  TPO
+  Selector   TPO
+  Family     PHOS
+  pKa        6.30
+  Reference  BIENKIEWICZ_LUMB_1999
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  P     P      P        0
+  O1P   O1P    O        0
+  O2P   O2P    O        0
+  O3P   O3P    O        0
+  OG1   OG1    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  P     0       0
+  O1P   0       0
+  O2P   0       1
+  O3P   -1      0
+  OG1   0       0
+
+BONDS
+# Atom1  Atom2  Order
+  P      O1P    DOUB
+  P      O2P    SING
+  P      O3P    SING
+  P      OG1    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  P     0       0
+  O1P   0       0
+  O2P   -1      0
+  O3P   -1      0
+  OG1   0       0
+
+BONDS
+# Atom1  Atom2  Order
+  P      O1P    DOUB
+  P      O2P    SING
+  P      O3P    SING
+  P      OG1    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP PTR
+  Component  PTR
+  Selector   PTR
+  Family     PHOS
+  pKa        5.96
+  Reference  BIENKIEWICZ_LUMB_1999
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  P     P      P        0
+  O1P   O1P    O        0
+  O2P   O2P    O        0
+  O3P   O3P    O        0
+  OH    OH     O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  P     0       0
+  O1P   0       0
+  O2P   0       1
+  O3P   -1      0
+  OH    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  P      O1P    DOUB
+  P      O2P    SING
+  P      O3P    SING
+  P      OH     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  P     0       0
+  O1P   0       0
+  O2P   -1      0
+  O3P   -1      0
+  OH    0       0
+
+BONDS
+# Atom1  Atom2  Order
+  P      O1P    DOUB
+  P      O2P    SING
+  P      O3P    SING
+  P      OH     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_ALA
+  Component  ALA
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_ARG
+  Component  ARG
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_ASN
+  Component  ASN
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_ASP
+  Component  ASP
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_CSO
+  Component  CSO
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_CYS
+  Component  CYS
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_GLN
+  Component  GLN
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_GLU
+  Component  GLU
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_GLY
+  Component  GLY
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_HIS
+  Component  HIS
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_ILE
+  Component  ILE
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_LEU
+  Component  LEU
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_LYS
+  Component  LYS
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_MET
+  Component  MET
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_PHE
+  Component  PHE
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_PRO
+  Component  PRO
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_PTR
+  Component  PTR
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_SEC
+  Component  SEC
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_SEP
+  Component  SEP
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_SER
+  Component  SER
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_THR
+  Component  THR
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_TPO
+  Component  TPO
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_TRP
+  Component  TRP
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_TYR
+  Component  TYR
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP CTERM_VAL
+  Component  VAL
+  Selector   CTERM
+  Family     CARBOX
+  pKa        3.67
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  C     C      C        0
+  O     O      O        0
+  OXT   OXT    O        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   0       1
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  C     0       0
+  O     0       0
+  OXT   -1      0
+
+BONDS
+# Atom1  Atom2  Order
+  C      O      DOUB
+  C      OXT    SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_ALA
+  Component  ALA
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_ARG
+  Component  ARG
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_ASN
+  Component  ASN
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_ASP
+  Component  ASP
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_CSO
+  Component  CSO
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_CYS
+  Component  CYS
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_GLN
+  Component  GLN
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_GLU
+  Component  GLU
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_GLY
+  Component  GLY
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       2
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_HIS
+  Component  HIS
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_ILE
+  Component  ILE
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_LEU
+  Component  LEU
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_LYS
+  Component  LYS
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_MET
+  Component  MET
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_PHE
+  Component  PHE
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_PRO
+  Component  PRO
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       1
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_PTR
+  Component  PTR
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_SEC
+  Component  SEC
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_SEP
+  Component  SEP
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_SER
+  Component  SER
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_THR
+  Component  THR
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_TPO
+  Component  TPO
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_TRP
+  Component  TRP
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_TYR
+  Component  TYR
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+
+GROUP NTERM_VAL
+  Component  VAL
+  Selector   NTERM
+  Family     NTERM
+  pKa        8.00
+  Reference  THURLKILL_2006
+
+ATOMS
+# Name  Alias  Element  CCD_Charge
+  N     N      N        0
+  CA    CA     C        0
+END_ATOMS
+
+STATE PROTONATED
+# Atom  Charge  Attached_H
+  N     +1      3
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+STATE DEPROTONATED
+# Atom  Charge  Attached_H
+  N     0       2
+  CA    0       1
+
+BONDS
+# Atom1  Atom2  Order
+  N      CA     SING
+END_BONDS
+END_STATE
+
+END_GROUP
+

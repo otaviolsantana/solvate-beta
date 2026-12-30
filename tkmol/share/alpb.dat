@@ -1,0 +1,15 @@
+# Initial electrostatic ALPB settings for XFF integration tests.
+# Generic radii prescription, NOT a GFN-FF parameter set or an XFF solvent fit.
+# Radii: radius_scale * UFF x1 / 2, in Angstrom. Charges in elementary charges.
+# OBC-II dimensionless coefficients: 1.0, 0.8, 4.85. ALPB alpha: 0.571412.
+# Dielectric 78.4 represents an approximate ambient liquid-water value.
+TKMOL_ALPB 1
+MODEL GENERIC_UFF_POLAR_V1
+SOLVENT water
+DIELECTRIC 78.4
+BORN_SCALE 1.0
+OFFSET_A 0.09
+DESCREEN 0.8
+RADIUS_SCALE 1.0
+KERNEL p16
+END
